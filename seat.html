@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายละเอียดที่นั่ง · TeeWang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="seat">
+
+    <!-- Header and menu (drawn by js/ui.js) -->
+    <header class="top" id="top"></header>
+
+    <div class="wrap" style="margin-top:16px;gap:16px">
+        <!-- Yellow bar shown when the data cannot be reached -->
+        <div id="banner" aria-live="polite"></div>
+
+        <!-- Page content (drawn by js/seat.js) -->
+        <main id="view" class="wrap" style="gap:16px"></main>
+    </div>
+
+    <!-- Message at the bottom of the screen -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/alerts.js"></script>
+    <script src="js/lang.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/seat.js"></script>
+</body>
+</html>

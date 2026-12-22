@@ -1,0 +1,718 @@
+/* =====================================================
+   style.css — styles for every page
+   Look: a soft mint top that fades to light gray, white rounded cards,
+   teal pill buttons, outlined seat tiles, and a flat bottom bar with three equal items.
+   ===================================================== */
+
+
+/* ---------- 1) Colors, fonts and base settings ---------- */
+/* A seat state is shown by outline, fill, a mark and the seat number, never by color alone:
+   free = teal outline, items only = orange outline, occupied = gray with X, unknown = dashed "?" */
+:root {
+  --bg:#F3F6F6;
+  --mint:#BDF2F6;            /* the top of the page */
+  --fg:#10191B;
+  --muted:#5F7073;           /* the small gray labels */
+  --line:#E3EAEB;
+  --rule:rgba(16,25,27,.12);   /* thin lines drawn on the page background */
+  --teal:#00808C;            /* main color: buttons, active menu, free seats */
+  --teal-dark:#00616D;
+  --teal-soft:#E3F4F6;
+  --orange:#EE8F3C;          /* items only */
+  --orange-soft:#FFF3E5;
+  --orange-ink:#8A4A06;
+  --gray:#D9DFE0;            /* occupied */
+  --gray-ink:#5A6A6D;
+  --unk-line:#8A9799;
+  --alert:#D6402B;
+  --warn-bg:#FFF1C9;
+  --warn-line:#B98A12;
+  --focus:#1D5FD0;
+  --radius:24px;             /* the rounded corners of the cards */
+  --shadow:0 2px 14px rgba(16,25,27,.06);
+  --sans:'Prompt','IBM Plex Sans Thai',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+:root { color-scheme:light; }
+* { box-sizing:border-box; }
+html { background:var(--bg); }
+body {
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(180deg,var(--mint) 0,#DDF7F9 200px,var(--bg) 480px) top/100% 520px no-repeat;
+  color:var(--fg);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));   /* room for the bottom bar */
+}
+.wrap {
+  width:100%;
+  max-width:640px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+h1 {
+  font-size:30px;
+  font-weight:700;
+  line-height:1.25;
+  margin:0;
+  text-wrap:balance;
+}
+h1 .lite { font-weight:400; }
+h2 {
+  font-size:18px;
+  font-weight:600;
+  margin:0;
+  text-wrap:balance;
+}
+h3 {
+  font-size:16px;
+  font-weight:600;
+  margin:0;
+}
+p { margin:0; }
+a { color:inherit; }
+.mono { font-family:var(--mono); font-variant-numeric:tabular-nums; }
+.muted { color:var(--muted); }
+.small { font-size:14px; }
+.xs { font-size:13px; }
+
+/* ---------- 2) Header ---------- */
+.top {
+  max-width:640px;
+  margin:0 auto;
+  padding:10px 0 4px;
+}
+.topin {
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.brand {
+  flex:1;
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  text-decoration:none;
+  font-size:22px;
+  font-weight:700;
+  line-height:1.2;
+  color:var(--teal-dark);
+}
+.lang {
+  min-height:44px;
+  min-width:44px;
+  padding:0 14px;
+  gap:6px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  border-radius:999px;
+  background:rgba(255,255,255,.7);
+  color:var(--fg);
+  font:inherit;
+  cursor:pointer;
+}
+.lang span { font-size:13px; font-weight:600; }
+.cta {
+  min-height:44px;
+  padding:6px 8px;
+  color:var(--teal-dark);
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+}
+
+/* Lucide icons: the library draws an <svg> in place of each <i data-lucide> */
+[data-lucide], .lucide { display:inline-block; vertical-align:middle; }
+.lucide { stroke-width:1.9; }
+
+/* ---------- 3) Bottom bar: 3 items of equal width, icon above text ---------- */
+.nav {
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:7;
+  background:#fff;
+  border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom,0px);   /* iPhone home bar */
+}
+.nav-in {
+  max-width:640px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.nav a {
+  min-height:60px;
+  padding:6px 4px;
+  text-decoration:none;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  font-size:13px;
+  font-weight:500;
+  line-height:1.2;
+  color:var(--muted);
+}
+.nav .ico { position:relative; display:grid; place-items:center; width:26px; height:26px; }
+.nav a[aria-current="page"] { color:var(--teal); font-weight:600; }
+.badge {
+  position:absolute;
+  top:0;
+  right:0;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--alert);
+  border:2px solid #fff;
+  font-size:0;
+  overflow:hidden;
+  padding:0;
+}
+
+/* ---------- 4) Small pieces: banner, card, summary values ---------- */
+.banner {
+  border-radius:16px;
+  padding:12px 16px;
+  font-size:14px;
+  line-height:1.5;
+  background:var(--warn-bg);
+  border:1.5px solid var(--warn-line);
+}
+.banner b { font-weight:600; }
+.card {
+  background:#fff;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+/* The summary card on the home page is a little tighter */
+.card.sum { gap:10px; padding:16px 18px; }
+.card.sum .kv .big { font-size:42px; }
+.head {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:12px;
+  flex-wrap:wrap;
+}
+/* A small gray label above a bold value */
+.kv { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.kv small { display:block; font-size:13px; color:var(--muted); }
+.kv b { font-size:20px; font-weight:600; line-height:1.3; }
+.kv .big { font-size:44px; font-weight:700; line-height:1.1; color:var(--teal); font-variant-numeric:tabular-nums; }
+.kv .big.none { color:var(--alert); }
+
+/* ---------- 5) Status bar and color legend ---------- */
+.bar {
+  display:flex;
+  height:10px;
+  border-radius:5px;
+  overflow:hidden;
+  background:#EAF0F0;
+}
+.bar span {
+  display:block;
+  height:100%;
+  min-width:0;
+  transition:width .4s;
+}
+.b-free { background:var(--teal); }
+.b-person { background:var(--gray); }
+.b-items { background:var(--orange); }
+.b-unk { background:repeating-linear-gradient(90deg,#9AA6A0 0 3px,transparent 3px 6px); }
+.legend {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));   /* phone: 2 columns x 2 rows */
+  gap:8px 12px;
+  font-size:13px;
+  line-height:1.3;
+}
+.legend span { display:inline-flex; align-items:center; gap:6px; min-width:0; }
+@media (min-width:560px) {
+  .legend { grid-template-columns:repeat(4,auto); justify-content:space-between; }
+}
+.sw {
+  width:18px;
+  height:18px;
+  border-radius:5px;
+  display:inline-block;
+  flex:none;
+  border:2px solid transparent;
+  background:#fff;
+}
+.sw.free { border-color:var(--teal); }
+.sw.person { background:var(--gray); border-color:var(--gray); }
+.sw.items { border-color:var(--orange); background:var(--orange-soft); }
+.sw.unk { border:2px dashed var(--unk-line); }
+
+/* ---------- 6) Sections and lists ---------- */
+.sec { display:flex; flex-direction:column; gap:10px; }
+/* A card that holds rows separated by thin lines */
+.card.list { padding:4px 18px; gap:0; }
+.rowlink {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:64px;
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+  text-decoration:none;
+}
+.list > :last-child { border-bottom:0; }
+/* A list without a card: thin lines above and below, right on the page */
+.list:not(.card) { border-top:1px solid var(--rule); }
+.list:not(.card) > :last-child { border-bottom:1px solid var(--rule); }
+.rowlink .t { display:flex; flex-direction:column; min-width:0; flex:1; }
+.rowlink .t b { font-weight:600; font-size:16px; }
+.rowwrap { display:flex; align-items:center; gap:8px; border-bottom:1px solid var(--line); padding:6px 0; }
+.rowwrap .rowlink { flex:1; min-width:0; border-bottom:0; }
+/* One free seat on the home page: name on the left, "show on map" button on the right */
+.frow {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-height:60px;
+  padding:8px 0;
+  border-bottom:1px solid var(--line);
+}
+.frow .t { display:flex; flex-direction:column; min-width:0; flex:1; text-decoration:none; }
+.frow .t b { font-weight:600; font-size:16px; }
+.zfree { display:flex; flex-direction:column; align-items:flex-end; line-height:1.2; }
+.zfree b { font-size:24px; font-weight:700; color:var(--teal); font-variant-numeric:tabular-nums; }
+.zfree small { font-size:12px; color:var(--muted); }
+.linkbtn {
+  font:inherit;
+  font-size:14px;
+  color:var(--teal);
+  background:none;
+  border:0;
+  padding:0;
+  min-height:44px;
+  text-decoration:underline;
+  cursor:pointer;
+}
+
+/* ---------- 7) Map page: zone tabs, switch, desks and seats ---------- */
+/* Zone tabs: round pills, the open zone is filled */
+.pills { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.pills a {
+  min-height:44px;
+  padding:4px 8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  border-radius:999px;
+  background:rgba(255,255,255,.8);
+  text-decoration:none;
+  line-height:1.2;
+}
+.pills a b { font-weight:600; font-size:15px; }
+.pills a[aria-current="page"] { background:var(--teal); color:#fff; }
+/* The switch "show free seats only" */
+.switch {
+  width:100%;
+  min-height:52px;
+  padding:8px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  border:0;
+  border-radius:16px;
+  background:#fff;
+  box-shadow:var(--shadow);
+  font:inherit;
+  font-weight:500;
+  color:var(--fg);
+  cursor:pointer;
+  text-align:left;
+}
+.switch .track {
+  position:relative;
+  flex:none;
+  width:48px;
+  height:28px;
+  border-radius:14px;
+  background:#C3CFD0;
+  transition:background .2s;
+}
+.switch .track::after {
+  content:"";
+  position:absolute;
+  top:3px;
+  left:3px;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.25);
+  transition:transform .2s;
+}
+.switch[aria-checked="true"] .track { background:var(--teal); }
+.switch[aria-checked="true"] .track::after { transform:translateX(20px); }
+.mark, .hint { display:flex; align-items:center; gap:6px; }
+.mark { color:var(--teal-dark); font-weight:600; }
+.desks {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.desk {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:14px;
+  background:#fff;
+  border-radius:20px;
+  box-shadow:var(--shadow);
+}
+.srow { display:grid; grid-template-columns:repeat(var(--c,2),minmax(0,1fr)); gap:8px; }
+/* The gray bar between two rows of seats: the table */
+.tbl {
+  display:flex;
+  justify-content:center;
+  align-items:baseline;
+  gap:8px;
+  padding:6px 10px;
+  border-radius:10px;
+  background:#EAF1F1;
+  font-size:13px;
+  color:var(--gray-ink);
+}
+.tbl b { font-weight:600; font-size:14px; color:var(--fg); }
+.seat {
+  min-height:46px;
+  border-radius:10px;
+  border:2px solid transparent;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:17px;
+  font-weight:600;
+  line-height:1;
+  text-decoration:none;
+}
+.seat.free { border-color:var(--teal); color:var(--teal-dark); }
+.seat.items { border-color:var(--orange); background:var(--orange-soft); color:var(--orange-ink); }
+.seat.unk { border:2px dashed var(--unk-line); color:var(--muted); }
+.seat.person { background:var(--gray); border-color:var(--gray); font-size:0; }
+.seat.person::before { content:"✕"; font-size:18px; color:var(--gray-ink); }
+.dim .seat:not(.free) { opacity:.35; }
+.seat.cur { outline:3px solid var(--fg); outline-offset:2px; box-shadow:0 0 0 7px rgba(0,128,140,.22); }
+.desk.cur { box-shadow:0 0 0 2px var(--teal), var(--shadow); }
+
+/* Status pill (same four looks as the seats) */
+.pill {
+  display:inline-block;
+  padding:3px 12px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:600;
+  white-space:nowrap;
+  border:1.5px solid transparent;
+}
+.pill.free { background:var(--teal-soft); color:var(--teal-dark); border-color:var(--teal); }
+.pill.person { background:var(--gray); color:var(--gray-ink); }
+.pill.items { background:var(--orange-soft); color:var(--orange-ink); border-color:var(--orange); }
+.pill.unk { background:#fff; color:var(--fg); border:1.5px dashed var(--unk-line); }
+
+/* ---------- 8) Seat page: progress bar and key-value rows ---------- */
+.meter {
+  height:6px;
+  border-radius:4px;
+  background:#fff;
+  overflow:hidden;
+}
+.meter i { display:block; height:100%; background:var(--orange); }
+.rows { display:flex; flex-direction:column; }
+.row {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 0;
+  border-top:1px solid var(--line);
+  font-size:15px;
+}
+.row:first-child { border-top:0; }
+
+/* ---------- 9) Buttons and forms ---------- */
+.btn {
+  font:inherit;
+  font-weight:600;
+  min-height:52px;
+  padding:10px 24px;
+  border-radius:999px;
+  border:1.5px solid var(--teal);
+  background:var(--teal);
+  color:#fff;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  text-align:center;
+}
+.btn.alt { background:#fff; color:var(--teal); }
+.btn.sm { min-height:44px; padding:8px 16px; font-size:14px; white-space:nowrap; }
+/* The small button of the free seat list ("ดูตำแหน่ง") */
+.btn.xs { min-height:40px; padding:6px 14px; font-size:13px; gap:6px; white-space:nowrap; flex:none; }
+.btn.block { width:100%; }
+.btns { display:flex; gap:10px; }
+.btns .btn { flex:1 1 0; min-width:0; min-height:44px; padding:6px 12px; font-size:15px; white-space:nowrap; }
+.btns.one .btn { flex:0 1 auto; padding:6px 22px; }
+.back {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:44px;
+  text-decoration:none;
+  font-size:15px;
+  font-weight:600;
+  color:var(--teal-dark);
+  align-self:flex-start;
+}
+.field { display:flex; flex-direction:column; gap:6px; border:0; padding:0; margin:0; min-width:0; }
+.field label,.field .lbl,.field legend { font-size:14px; color:var(--muted); padding:0; margin-bottom:6px; }
+select,textarea {
+  font:inherit;
+  font-weight:600;
+  color:var(--fg);
+  background:#fff;
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  padding:10px 14px;
+  min-height:46px;
+  width:100%;
+  max-width:100%;
+}
+textarea { min-height:96px; resize:vertical; font-weight:400; }
+/* Zone choice: connected segments in one row. The real radio button is hidden but still works with the keyboard */
+.segctl {
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:minmax(0,1fr);
+  padding:3px;
+  border-radius:999px;
+  background:#E6EDED;
+}
+.segctl label { position:relative; display:flex; }
+.segctl input {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  margin:0;
+  opacity:0;
+  cursor:pointer;
+}
+.segctl span {
+  flex:1;
+  min-height:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:999px;
+  font-weight:500;
+  color:var(--muted);
+}
+.segctl input:checked + span { background:var(--teal); color:#fff; font-weight:600; }
+.segctl input:focus-visible + span { outline:3px solid var(--focus); outline-offset:2px; }
+/* The settings card is compact */
+.card.form { gap:12px; padding:16px; }
+.card.form .btn { min-height:48px; }
+.radios {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  border:0;
+  padding:0;
+  margin:0;
+}
+.radios legend {
+  font-size:14px;
+  color:var(--muted);
+  padding:0;
+  margin-bottom:6px;
+}
+.opt {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  min-height:56px;
+  padding:8px 16px;
+  border:1.5px solid var(--line);
+  border-radius:16px;
+  background:#fff;
+  cursor:pointer;
+}
+.opt input {
+  width:20px;
+  height:20px;
+  margin:0;
+  flex:none;
+  accent-color:var(--teal);
+}
+.opt:has(input:checked) { border-color:var(--teal); background:var(--teal-soft); }
+.empty {
+  text-align:center;
+  padding:28px 16px;
+  align-items:center;
+}
+.empty b { font-size:18px; font-weight:600; }
+/* The report form is plain, with outlined fields */
+form.sec { gap:16px; }
+
+/* ---------- 10) Alert history, details and toast ---------- */
+.log {
+  margin:0;
+  padding:4px 18px;
+  gap:0;
+}
+.log li {
+  display:flex;
+  gap:12px;
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+  font-size:15px;
+  list-style:none;
+}
+.log li:last-child { border-bottom:0; }
+.log time {
+  font-family:var(--mono);
+  font-size:13px;
+  color:var(--muted);
+  flex:none;
+  padding-top:2px;
+}
+details { margin:0; }
+summary {
+  cursor:pointer;
+  font-weight:600;
+  font-size:15px;
+  min-height:32px;
+}
+.toast {
+  position:fixed;
+  left:max(16px,env(safe-area-inset-left,0px));
+  right:max(16px,env(safe-area-inset-right,0px));
+  bottom:calc(76px + env(safe-area-inset-bottom,0px));   /* above the bottom bar */
+  z-index:8;
+  max-width:608px;
+  margin:0 auto;
+}
+.toast-in {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:var(--fg);
+  color:#fff;
+  border-radius:16px;
+  padding:12px 16px;
+  box-shadow:0 10px 28px rgba(0,0,0,.25);
+}
+.toast-in span { flex:1; min-width:0; font-size:15px; }
+.toast-in a,.toast-in button {
+  font:inherit;
+  font-size:14px;
+  font-weight:600;
+  color:#fff;
+  background:var(--teal);
+  border:0;
+  border-radius:999px;
+  min-height:40px;
+  padding:4px 16px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+@media (prefers-reduced-motion:reduce) {
+  .bar span,.switch .track,.switch .track::after { transition:none; }
+}
+
+/* ---------- 11) Seat details page: flat, light, no gradient ---------- */
+body[data-page="seat"] { background:#F7F8F8; }
+.phead { display:flex; flex-direction:column; gap:2px; }
+.phead h1 { font-size:26px; }
+.phead .back { min-height:40px; font-size:14px; }
+/* One flat panel with a thin border (used for the seat info and the table layout) */
+.panel { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+.sinfo-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.sinfo-top .mono { font-size:13px; color:var(--muted); }
+.sinfo h2 { font-size:22px; line-height:1.3; }
+.facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line); padding-top:10px; }
+.facts > div { text-align:center; }
+.facts > div + div { border-left:1px solid var(--line); }
+.facts small { display:block; font-size:13px; color:var(--muted); }
+.facts b { font-size:20px; font-weight:600; line-height:1.3; }
+/* Table layout: the main picture of the page */
+.layout .srow { gap:10px; }
+.layout .seat { min-height:52px; border:0; border-radius:10px; font-size:20px; }
+/* A plain seat map: soft fills, no outlines. The state is the fill, the number color and the mark. */
+.layout .seat.free { background:var(--teal-soft); color:var(--teal-dark); }
+.layout .seat.items { background:var(--orange-soft); color:var(--orange-ink); }
+.layout .seat.person { background:#E4E9EA; font-size:0; }   /* occupied: soft gray with a cross */
+.layout .seat.unk { background:#F1F4F4; color:var(--muted); }
+.layout .tbl { padding:8px 10px; }
+/* The seat you are looking at: a thin teal line and a short teal bar under the number */
+.layout .seat.here { position:relative; box-shadow:inset 0 0 0 1px var(--teal); }
+.layout .seat.here::after { content:""; position:absolute; left:50%; bottom:6px; width:16px; height:3px; margin-left:-8px; border-radius:2px; background:var(--teal); }
+a.seat { transition:transform .1s; }
+a.seat:active { transform:scale(.95); }
+.legend.mini { display:flex; flex-wrap:wrap; gap:6px 14px; }
+.legend.mini .sw { width:14px; height:14px; border-width:1.5px; }
+.layout .sw { border:0; }
+.layout .sw.free { background:var(--teal-soft); }
+.layout .sw.person { background:#E4E9EA; }
+.layout .sw.items { background:var(--orange-soft); }
+.layout .sw.unk { background:#F1F4F4; }
+.layout .sw.here { background:linear-gradient(var(--teal),var(--teal)) center 78%/8px 2px no-repeat, #fff; box-shadow:inset 0 0 0 1px var(--teal); }
+.btn.on { background:var(--teal-soft); color:var(--teal-dark); }
+.btn:active { opacity:.85; }
+.wnote { display:flex; gap:8px; align-items:flex-start; font-size:14px; color:var(--teal-dark); }
+.wnote .lucide { flex:none; margin-top:2px; }
+/* Sensor accordion: a plain row with a chevron */
+.sensor { border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.sensor summary {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  min-height:48px; list-style:none; font-size:15px;
+}
+.sensor summary::-webkit-details-marker { display:none; }
+.sensor summary .lucide { transition:transform .2s; color:var(--muted); }
+.sensor[open] summary .lucide { transform:rotate(180deg); }
+.sensor .rows { padding-bottom:6px; }
+.sensor .row { font-size:14px; color:var(--muted); }
+.sensor .row .mono { color:var(--fg); }
+.sensor .none { padding:2px 0 12px; font-size:14px; color:var(--muted); }
+/* Report link: small, with an icon, not louder than the buttons */
+.reportlink {
+  align-self:flex-start; display:inline-flex; align-items:center; gap:8px;
+  min-height:44px; font-size:14px; font-weight:500; color:var(--teal-dark); text-decoration:none;
+}
+.reportlink:hover { text-decoration:underline; }
+@media (prefers-reduced-motion:reduce) { a.seat,.sensor summary .lucide { transition:none; } }
